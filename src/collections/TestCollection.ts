@@ -1,13 +1,39 @@
 import type { CollectionConfig } from 'payload'
 
-export const Users: CollectionConfig = {
-  slug: 'users',
-  admin: {
-    useAsTitle: 'email',
-  },
-  auth: true,
+export const TestCollection: CollectionConfig = {
+  slug: 'test-collection',
   fields: [
-    // Email added by default
-    // Add more fields as needed
+    {
+      type: 'text',
+      name: 'textFieldRoot',
+    },
+    {
+      type: 'text',
+      name: 'textFieldRootLocalized',
+      localized: true,
+    },
+    {
+      type: 'group',
+      fields: [
+        {
+          type: 'text',
+          name: 'textFieldNested',
+        },
+        {
+          type: 'text',
+          name: 'textFieldNestedLocalized',
+          localized: true,
+        },
+      ],
+    },
   ],
+  versions: {
+    maxPerDoc: 100,
+    drafts: {
+      localizeStatus: true,
+      autosave: {
+        interval: 1000,
+      },
+    },
+  },
 }
